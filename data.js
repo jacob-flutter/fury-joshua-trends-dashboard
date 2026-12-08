@@ -2,7 +2,7 @@ window.DASH = {
  "fight_name": "Fury vs Joshua",
  "fight_date": "2026-12-12",
  "fight_date_label": "Sat 12 Dec 2026",
- "updated_uk": "Tue 08 Dec 2026 16:20",
+ "updated_uk": "Tue 08 Dec 2026 16:21",
  "latest": {
   "date": "2026-12-07",
   "date_label": "Mon 07 Dec",
@@ -1792,7 +1792,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-08T13:00:00+00:00",
-   "v": 64,
+   "v": 63,
    "event": ""
   },
   {
@@ -1807,7 +1807,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-08T16:00:00+00:00",
-   "v": 55,
+   "v": 56,
    "event": ""
   }
  ],
@@ -1850,23 +1850,23 @@ window.DASH = {
  },
  "rising": [
   {
-   "query": "fury joshua fight purse split",
-   "rise": 19100
+   "query": "tyson fury anthony joshua fight predictions",
+   "rise": 2550
   },
   {
-   "query": "tyson fury anthony joshua fight predictions",
-   "rise": 15850
+   "query": "fury joshua fight purse split",
+   "rise": 1400
   },
   {
    "query": "tyson fury knockout prediction joshua",
-   "rise": 3150
+   "rise": 550
   },
   {
-   "query": "tyson fury vs anthony joshua fight time",
-   "rise": 250
+   "query": "anthony joshua vs tyson fury fight time",
+   "rise": 300
   },
   {
-   "query": "what time does fury v joshua start",
+   "query": "is the fury joshua fight free on netflix",
    "rise": 180
   },
   {
@@ -1878,16 +1878,16 @@ window.DASH = {
    "rise": 160
   },
   {
-   "query": "is the fury joshua fight free on netflix",
+   "query": "anthony joshua vs tyson fury time",
    "rise": 160
   },
   {
-   "query": "tyson fury vs anthony joshua time",
-   "rise": 150
+   "query": "how to watch fury v joshua",
+   "rise": 140
   },
   {
-   "query": "what time is tyson fury vs anthony joshua",
-   "rise": 150
+   "query": "what time is anthony joshua vs tyson fury",
+   "rise": 140
   }
  ],
  "tracker": [
