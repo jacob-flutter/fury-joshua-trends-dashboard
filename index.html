@@ -60,6 +60,16 @@ h2 { font-size: 15px; margin: 0 0 2px; }
   border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
   white-space: nowrap; display: none; z-index: 2; }
 .tip .row { display: flex; align-items: center; gap: 6px; }
+.bars { display: grid; grid-template-columns: 28px minmax(140px, 330px) 1fr 44px; gap: 4px 10px; align-items: center; font-size: 13px; }
+.bars .rank { color: var(--text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+.bars .q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bars .track { height: 14px; }
+.bars .bar { height: 14px; border-radius: 0 4px 4px 0; min-width: 2px; }
+.bars .val { text-align: right; font-variant-numeric: tabular-nums; }
+.badge { font-size: 10.5px; font-weight: 700; border: 1px solid var(--text-secondary); color: var(--text-primary);
+  border-radius: 4px; padding: 0 4px; margin-left: 6px; }
+.move { font-size: 11px; color: var(--text-secondary); margin-left: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
 .tip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .tip b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -100,14 +110,45 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
 
   <div class="grid2 section">
     <div class="card">
+      <h2>What people want to know</h2>
+      <p class="note">Daily searches by intent, all five groups on one scale (100 = busiest group on its busiest day). Log scale.</p>
+      <div class="legend" id="intentLegend"></div>
+      <div class="chart" id="intents"></div>
+      <div id="intentTable" style="margin-top:10px"></div>
+      <details><summary>Which searches are in each group</summary><div id="groupDefs"></div></details>
+    </div>
+    <div class="card">
+      <h2>"fury joshua" vs the wider net</h2>
+      <p class="note">The wider net adds searches without both full names ("AJ fury", "fury fight", "joshua fight"…). Same scale as the run-up chart.</p>
+      <div class="legend" id="wideLegend"></div>
+      <div class="chart" id="wide"></div>
+      <p class="note" id="wideNote" style="margin-top:10px"></p>
+    </div>
+  </div>
+
+  <div class="card section">
+    <h2>All top searches around the fight (last 7 days)</h2>
+    <p class="note">Google's top 25 related searches for "fury joshua", coloured by intent. 100 = the most-searched query. Saved every day, so new entries and rank moves are flagged.</p>
+    <div class="legend" id="topLegend"></div>
+    <div id="topBars"></div>
+  </div>
+
+  <div class="card section">
+    <h2>How the top searches move through fight week</h2>
+    <p class="note">Rank in the top 25 on each run date, for every query that has made the top 10. Fills in one column per day.</p>
+    <div id="history"></div>
+  </div>
+
+  <div class="grid2 section">
+    <div class="card">
       <h2>Hourly searches, last 7 days</h2>
       <p class="note">UK time. 100 = busiest hour in the 7 days. Dashed lines are fight-week events.</p>
       <div class="chart" id="hourly"></div>
       <div id="eventPeaks" style="margin-top:10px"></div>
     </div>
     <div class="card">
-      <h2>Top rising related searches</h2>
-      <p class="note">Last 7 days, UK. "Breakout" = more than 5,000% rise.</p>
+      <h2>Rising related searches</h2>
+      <p class="note">All 25 Google returns, last 7 days, UK. "Breakout" = more than 5,000% rise. Dot = intent group.</p>
       <div id="rising"></div>
     </div>
   </div>
@@ -159,6 +200,9 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
     let h = `<div class="card tile"><div class="label">Scaled index, ${esc(L.date_label)}</div>
       <div class="value">${fmt(L.scaled_index)}</div>
       <div class="delta">${chg == null ? "" : `<span class="${chg >= 0 ? "up" : "down"}">${chg >= 0 ? "▲" : "▼"} ${Math.abs(chg).toFixed(0)}%</span> vs ${esc(L.prev_label)} (${fmt(L.prev_index)})`}</div></div>`;
+    const wl = D.wide && D.wide.series.find((r) => r.date === L.date);
+    if (wl) h += `<div class="card tile"><div class="label">Wider net, ${esc(L.date_label)}</div>
+      <div class="value">${fmt(wl.v)}</div><div class="delta">${(wl.v / L.scaled_index).toFixed(1)}× "fury joshua", incl. "AJ", "fury fight"…</div></div>`;
     for (const b of D.benchmarks) {
       const p = b.pct_today;
       h += `<div class="card tile"><div class="label">vs ${esc(b.name)}</div>
@@ -281,20 +325,96 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
 
   function rising() {
     if (!D.rising.length) { $("rising").innerHTML = '<p class="note">None returned today.</p>'; return; }
-    $("rising").innerHTML = `<table><thead><tr><th>#</th><th>Search</th><th class="num">Rise</th></tr></thead><tbody>${
-      D.rising.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.query)}</td><td class="num">${r.rise >= 5000 ? "Breakout" : "+" + r.rise.toLocaleString("en-GB") + "%"}</td></tr>`).join("")}</tbody></table>`;
+    $("rising").innerHTML = `<table><thead><tr><th>#</th><th>Search</th><th>Intent</th><th class="num">Rise</th></tr></thead><tbody>${
+      D.rising.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.query)}</td><td><span class="dot" style="background:${gColor(r.group)}" title="${esc(r.group || "")}"></span></td><td class="num">${r.rise >= 5000 ? "Breakout" : "+" + r.rise.toLocaleString("en-GB") + "%"}</td></tr>`).join("")}</tbody></table>`;
   }
 
   function tracker() {
     const names = D.benchmarks.map((b) => b.name);
-    let h = `<table><thead><tr><th>Run date</th><th>Data day</th><th class="num">Days to fight</th><th class="num">Scaled index</th>${names.map((n) => `<th class="num">vs ${esc(n)}</th>`).join("")}</tr></thead><tbody>`;
-    for (const r of D.tracker.slice().reverse()) h += `<tr><td>${esc(r.date)}</td><td>${esc(r.data_date)}</td><td class="num">${esc(r.days_to_fight)}</td><td class="num">${fmt(+r.scaled_index)}</td>${r.vs.map((v) => `<td class="num">${v === "" || v == null ? "–" : v + "%"}</td>`).join("")}</tr>`;
+    let h = `<table><thead><tr><th>Run date</th><th>Data day</th><th class="num">Days to fight</th><th class="num">Scaled index</th><th class="num">Wider net</th>${names.map((n) => `<th class="num">vs ${esc(n)}</th>`).join("")}</tr></thead><tbody>`;
+    for (const r of D.tracker.slice().reverse()) h += `<tr><td>${esc(r.date)}</td><td>${esc(r.data_date)}</td><td class="num">${esc(r.days_to_fight)}</td><td class="num">${fmt(+r.scaled_index)}</td><td class="num">${r.wide_index ? fmt(+r.wide_index) : "–"}</td>${r.vs.map((v) => `<td class="num">${v === "" || v == null ? "–" : v + "%"}</td>`).join("")}</tr>`;
     $("tracker").innerHTML = h + "</tbody></table>";
   }
 
-  function drawAll() { tiles(); runup(); hourly(); rising(); tracker(); }
+  // intent groups: fixed colour order, "General / names" is neutral grey
+  const GROUPS = (D.groups || []).map((g, i) => ({ ...g, color: i < 5 ? `--series-${i + 1}` : "--text-secondary" }));
+  const gColor = (name) => css((GROUPS.find((g) => g.name === name) || { color: "--text-secondary" }).color);
+  const dayFmt = (ms) => new Date(ms).toLocaleDateString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short" });
+  const dateTicks = (x0, x1, n) => { const out = [], step = Math.max(1, Math.round((x1 - x0) / 864e5 / n)); for (let t = x0; t <= x1; t += step * 864e5) out.push(t); return out; };
+  const groupLegend = (id, groups) => { $(id).innerHTML = groups.map((g) => `<span><i style="background:${css(g.color)}"></i>${esc(g.name)}</span>`).join(""); };
+
+  function intents() {
+    const rows = D.intents || [];
+    if (!rows.length) { $("intents").innerHTML = '<p class="note">Not available today.</p>'; return; }
+    const G5 = GROUPS.slice(0, 5);
+    groupLegend("intentLegend", G5);
+    const series = G5.map((g) => ({ name: g.name, color: g.color, width: 2, points: rows.map((r) => ({ x: Date.parse(r.date), y: r[g.name] })) }));
+    const x0 = Date.parse(rows[0].date), x1 = Date.parse(rows[rows.length - 1].date);
+    lineChart($("intents"), {
+      label: "Daily searches by intent group", height: 260, series,
+      xDomain: [x0, x1], yDomain: [0, 100], yT: (v) => Math.log10(1 + v), yTicks: [0, 1, 10, 100], yFmt: String,
+      xTicks: dateTicks(x0, x1, 6), xFmt: dayFmt, vFmt: String, tipTitle: (ms) => dayFmt(ms),
+    });
+    const li = rows[rows.length - 1], pi = rows[rows.length - 2];
+    const total = G5.reduce((s, g) => s + li[g.name], 0) || 1;
+    let h = `<table><thead><tr><th>Group</th><th class="num">Share, ${esc(dayFmt(Date.parse(li.date)))}</th><th class="num">vs day before</th></tr></thead><tbody>`;
+    for (const g of G5.slice().sort((a, b) => li[b.name] - li[a.name])) {
+      const ch = pi && pi[g.name] ? (li[g.name] - pi[g.name]) / pi[g.name] * 100 : null;
+      h += `<tr><td><span class="dot" style="background:${css(g.color)}"></span>${esc(g.name)}</td><td class="num">${(li[g.name] / total * 100).toFixed(0)}%</td>
+        <td class="num">${ch == null ? "–" : `<span class="${ch >= 0 ? "up" : "down"}">${ch >= 0 ? "▲" : "▼"} ${Math.abs(ch).toFixed(0)}%</span>`}</td></tr>`;
+    }
+    $("intentTable").innerHTML = h + "</tbody></table>";
+    $("groupDefs").innerHTML = `<ul class="plain note">${G5.map((g) => `<li><b>${esc(g.name)}:</b> ${esc(g.term.split(" + ").join(", "))}</li>`).join("")}</ul>
+      <p class="note">A search counts if it contains all the words of one entry in any order, so "what time is the fury joshua fight" counts under fight time.</p>`;
+  }
+
+  function wide() {
+    const W_ = D.wide;
+    if (!W_ || !W_.series.length) { $("wide").innerHTML = '<p class="note">Not available today.</p>'; return; }
+    const S = [
+      { name: W_.name, color: "--series-2", width: 2, points: W_.series.map((r) => ({ x: Date.parse(r.date), y: r.v })) },
+      { name: '"fury joshua"', color: "--series-1", width: 2.5, points: W_.fj_series.map((r) => ({ x: Date.parse(r.date), y: r.v })) },
+    ];
+    groupLegend("wideLegend", S);
+    const all = S.flatMap((s) => s.points);
+    const x0 = Math.min(...all.map((p) => p.x)), x1 = Math.max(...all.map((p) => p.x));
+    const maxY = Math.max(10, ...all.map((p) => p.y));
+    lineChart($("wide"), {
+      label: "fury joshua compared with the wider net of fight searches", height: 260, series: S,
+      xDomain: [x0, x1], yDomain: [0, maxY * 1.2], yT: (v) => Math.log10(1 + v),
+      yTicks: [0, 1, 10, 100, 1000].filter((t) => t <= maxY * 1.5), yFmt: (t) => t.toLocaleString("en-GB"),
+      xTicks: dateTicks(x0, x1, 6), xFmt: dayFmt, vFmt: fmt, tipTitle: (ms) => dayFmt(ms),
+    });
+    const lw = W_.series[W_.series.length - 1], lf = W_.fj_series.find((r) => r.date === lw.date);
+    $("wideNote").innerHTML = lf ? `On ${esc(dayFmt(Date.parse(lw.date)))} the wider net was <b>${fmt(lw.v)}</b>, ${(lw.v / lf.v).toFixed(1)}× the "fury joshua" figure. Not compared with past fights, which were measured on their own names only.` : "";
+  }
+
+  function topBars() {
+    const T = D.top || [];
+    if (!T.length) { $("topBars").innerHTML = '<p class="note">None returned today.</p>'; return; }
+    const used = GROUPS.filter((g) => T.some((q) => q.group === g.name));
+    groupLegend("topLegend", used);
+    $("topBars").innerHTML = `<div class="bars" role="table" aria-label="Top 25 related searches">${T.map((q) => {
+      let move = "";
+      if (q.is_new) move = '<span class="badge">NEW</span>';
+      else if (q.prev_rank && q.prev_rank !== q.rank) move = `<span class="move">${q.prev_rank > q.rank ? "▲" : "▼"} ${Math.abs(q.prev_rank - q.rank)}</span>`;
+      return `<div class="rank">${q.rank}</div><div class="q" title="${esc(q.query)} · ${esc(q.group)}">${esc(q.query)}${move}</div>
+        <div class="track"><div class="bar" style="width:${q.value}%;background:${gColor(q.group)}" title="${esc(q.query)}: ${q.value} (${esc(q.group)})"></div></div><div class="val">${q.value}</div>`;
+    }).join("")}</div>`;
+  }
+
+  function history() {
+    const H = D.history;
+    if (!H || !H.dates.length) { $("history").innerHTML = '<p class="note">No history yet.</p>'; return; }
+    const d = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric" });
+    let h = `<table><thead><tr><th>Search</th><th>Intent</th>${H.dates.map((x) => `<th class="num">${esc(d(x))}</th>`).join("")}</tr></thead><tbody>`;
+    for (const r of H.rows) h += `<tr><td>${esc(r.query)}</td><td><span class="dot" style="background:${gColor(r.group)}"></span>${esc(r.group)}</td>${r.ranks.map((k) => `<td class="num">${k == null ? '<span class="sub">–</span>' : "#" + k}</td>`).join("")}</tr>`;
+    $("history").innerHTML = h + "</tbody></table>" + (H.dates.length < 2 ? '<p class="note" style="margin-top:8px">One column so far: the next runs add a column each day.</p>' : "");
+  }
+
+  function drawAll() { tiles(); runup(); intents(); wide(); topBars(); history(); hourly(); rising(); tracker(); }
   drawAll();
-  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { runup(); hourly(); }, 150); });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { runup(); intents(); wide(); hourly(); }, 150); });
 })();
 </script>
 </body>
