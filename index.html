@@ -69,6 +69,17 @@ h2 { font-size: 15px; margin: 0 0 2px; }
 .badge { font-size: 10.5px; font-weight: 700; border: 1px solid var(--text-secondary); color: var(--text-primary);
   border-radius: 4px; padding: 0 4px; margin-left: 6px; }
 .move { font-size: 11px; color: var(--text-secondary); margin-left: 6px; }
+.info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px;
+  border-radius: 50%; border: 1px solid var(--text-secondary); color: var(--text-secondary); font: italic 600 11px/1 Georgia, serif;
+  margin-left: 6px; cursor: help; vertical-align: 2px; }
+.info .pop { display: none; position: absolute; left: 0; top: 24px; z-index: 5; width: min(380px, 80vw); background: var(--surface-1);
+  color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,.18);
+  font: 400 12.5px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: left; white-space: normal; }
+.info:hover .pop, .info:focus .pop, .info:focus-within .pop { display: block; }
+.info .pop b { font-weight: 650; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; margin: 4px 0 6px; }
+.seg button { background: var(--surface-1); color: var(--text-secondary); border: 0; padding: 5px 12px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); font-weight: 600; }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
 .tip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .tip b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
@@ -91,6 +102,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
     <div>
       <h1>Fury vs Joshua: UK Google search demand</h1>
       <div class="sub" id="updated">Loading…</div>
+      <div class="sub" style="font-size:12.5px">Refreshes every morning at about 08:00 UK, 9–13 Dec 2026<span class="info" tabindex="0" role="button" aria-label="About this section"><span class="pop"><b>How it refreshes:</b> a scheduled job on the analyst's laptop pulls the latest Google Trends data at 08:00 UK and republishes this page. If the laptop is off or asleep at 08:00, it runs as soon as it's back on.<br><br><b>Latest full day:</b> Google's figures for today are still filling in, so the headline numbers use the latest complete day (usually yesterday).<br><br><b>All figures are relative interest from Google Trends, UK</b>, not search volumes.</span></span></div>
     </div>
     <div class="toolbar">
       <div class="countdown" id="countdown"></div>
@@ -101,8 +113,17 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
   <div class="tiles" id="tiles"></div>
 
   <div class="card section">
-    <h2>Run-up compared with past fights</h2>
+    <h2>Run-up compared with past fights<span class="info" tabindex="0" role="button" aria-label="About this chart"><span class="pop">
+      <b>What it shows:</b> UK Google searches for each fight, day by day, lined up by days to the fight so they can be compared.<br><br>
+      <b>Names only:</b> searches containing both fighters' names in any order, e.g. "fury joshua", "tyson fury vs anthony joshua odds", "what time is fury joshua".<br>
+      <b>All fight searches:</b> adds the wider net, e.g. "AJ fury", "fury fight", "joshua fight". Each past fight uses its own matching wider net, so it's like for like. This is the fuller picture.<br><br>
+      <b>The scale:</b> Google Trends only gives 0–100 within each request, so every fight is measured next to "dentist", a steady everyday search. 100 = as many searches as an average day of "dentist". Approximate: good for comparing fights, not exact volumes.<br><br>
+      <b>Source:</b> Google Trends, UK, daily. Log scale: equal steps = equal % growth.</span></span></h2>
     <p class="note">Scaled index by days to fight. 100 = as many UK searches as an average day of "dentist". Log scale, so equal steps mean equal % growth.</p>
+    <div class="seg" role="group" aria-label="Which searches to count">
+      <button type="button" data-measure="wide" aria-pressed="true">All fight searches</button>
+      <button type="button" data-measure="names" aria-pressed="false">Names only</button>
+    </div>
     <div class="legend" id="runupLegend"></div>
     <div class="chart" id="runup"></div>
     <details><summary>Show as table</summary><div id="runupTable"></div></details>
@@ -110,7 +131,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
 
   <div class="grid2 section">
     <div class="card">
-      <h2>What people want to know</h2>
+      <h2>What people want to know<span class="info" tabindex="0" role="button" aria-label="About this section"><span class="pop"><b>What it shows:</b> what people are trying to find out about the fight, split into five groups: fight time &amp; how to watch, odds &amp; betting, predictions, tickets &amp; venue, and purse &amp; money.<br><br><b>How it works:</b> each group adds up a set of searches (open "Which searches are in each group"). All five are asked for in one Google request, so they share one 0–100 scale: 100 = the busiest group on its busiest day.<br><br><b>How to read it:</b> the share column shows each group's slice of these intent searches on the latest full day. Small groups move a lot in % terms (1→2 is +100%), so treat their day-to-day changes with care.<br><br><b>Source:</b> Google Trends, UK, daily.</span></span></h2>
       <p class="note">Daily searches by intent, all five groups on one scale (100 = busiest group on its busiest day). Log scale.</p>
       <div class="legend" id="intentLegend"></div>
       <div class="chart" id="intents"></div>
@@ -118,7 +139,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
       <details><summary>Which searches are in each group</summary><div id="groupDefs"></div></details>
     </div>
     <div class="card">
-      <h2>"fury joshua" vs the wider net</h2>
+      <h2>"fury joshua" vs the wider net<span class="info" tabindex="0" role="button" aria-label="About this section"><span class="pop"><b>What it shows:</b> how many more searches there are once you count ones without both full names.<br><br><b>"fury joshua":</b> any search with both words, in any order.<br><b>Wider net:</b> also adds "AJ fury", "fury fight", "joshua fight" and "AJ fight".<br><br>Both use the same "dentist" scale as the run-up chart, so the gap between the lines is the extra searches the names-only figure misses.<br><br><b>Source:</b> Google Trends, UK, daily.</span></span></h2>
       <p class="note">The wider net adds searches without both full names ("AJ fury", "fury fight", "joshua fight"…). Same scale as the run-up chart.</p>
       <div class="legend" id="wideLegend"></div>
       <div class="chart" id="wide"></div>
@@ -127,34 +148,34 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
   </div>
 
   <div class="card section">
-    <h2>All top searches around the fight (last 7 days)</h2>
+    <h2>All top searches around the fight (last 7 days)<span class="info" tabindex="0" role="button" aria-label="About this section"><span class="pop"><b>What it shows:</b> the 25 most-searched queries related to "fury joshua" over the last 7 days. 25 is the most Google gives.<br><br><b>Bar length:</b> 100 = the most-searched query; the others are relative to it.<br><b>Colour:</b> the intent group, worked out from words in the query (e.g. "time", "odds", "tickets"). Grey = just the fighters' names.<br><b>NEW / ▲▼:</b> compared with the previous day's saved list.<br><br><b>Source:</b> Google Trends related queries, UK. Saved daily to query_history.csv.</span></span></h2>
     <p class="note">Google's top 25 related searches for "fury joshua", coloured by intent. 100 = the most-searched query. Saved every day, so new entries and rank moves are flagged.</p>
     <div class="legend" id="topLegend"></div>
     <div id="topBars"></div>
   </div>
 
   <div class="card section">
-    <h2>How the top searches move through fight week</h2>
+    <h2>How the top searches move through fight week<span class="info" tabindex="0" role="button" aria-label="About this section"><span class="pop"><b>What it shows:</b> each query's rank in the top 25 on each day the tracker ran, for every query that has been in the top 10 at least once.<br><br>"–" means it wasn't in the top 25 that day. A new column is added each morning.<br><br><b>Source:</b> the daily saved top-25 lists (query_history.csv).</span></span></h2>
     <p class="note">Rank in the top 25 on each run date, for every query that has made the top 10. Fills in one column per day.</p>
     <div id="history"></div>
   </div>
 
   <div class="grid2 section">
     <div class="card">
-      <h2>Hourly searches, last 7 days</h2>
+      <h2>Hourly searches, last 7 days<span class="info" tabindex="0" role="button" aria-label="About this section"><span class="pop"><b>What it shows:</b> searches for "fury joshua" hour by hour over the last 7 days, UK time.<br><br><b>Scale:</b> 100 = the busiest hour in these 7 days, so it shows when interest spikes, not how big it is versus other days' charts.<br><b>Dashed lines:</b> fight-week events. The table shows the peak hour within 3 hours of each event (the face-off has no set time, so its whole day is used).<br><br><b>Source:</b> Google Trends, UK, hourly.</span></span></h2>
       <p class="note">UK time. 100 = busiest hour in the 7 days. Dashed lines are fight-week events.</p>
       <div class="chart" id="hourly"></div>
       <div id="eventPeaks" style="margin-top:10px"></div>
     </div>
     <div class="card">
-      <h2>Rising related searches</h2>
+      <h2>Rising related searches<span class="info" tabindex="0" role="button" aria-label="About this section"><span class="pop"><b>What it shows:</b> the searches growing fastest over the last 7 days compared with the 7 days before. These are early signals of what people are starting to ask.<br><br><b>Rise:</b> % growth. "Breakout" = over 5,000%, usually a brand-new search.<br><b>Dot:</b> intent group, same colours as the other charts.<br><br><b>Source:</b> Google Trends related queries, UK. Saved daily.</span></span></h2>
       <p class="note">All 25 Google returns, last 7 days, UK. "Breakout" = more than 5,000% rise. Dot = intent group.</p>
       <div id="rising"></div>
     </div>
   </div>
 
   <div class="card section">
-    <h2>Daily tracker</h2>
+    <h2>Daily tracker<span class="info" tabindex="0" role="button" aria-label="About this section"><span class="pop"><b>What it shows:</b> one row per morning run, so you can see the trend across fight week.<br><br><b>Data day:</b> the latest complete day of data (today's figures are still filling in, so it's usually yesterday).<br><b>Scaled index / Wider net:</b> names-only and all fight searches, on the "dentist" scale.<br><b>vs columns:</b> names-only Fury vs Joshua as a % of each past fight at the same days to fight (100% = level).<br><br><b>Source:</b> daily_tracker.csv.</span></span></h2>
     <p class="note">One row per daily run. "vs" columns show Fury vs Joshua as a % of each past fight at the same days to fight (100% = level).</p>
     <div id="tracker"></div>
   </div>
@@ -193,8 +214,20 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
   const SERIES = [{ name: D.fight_name, key: "current", color: "--series-1", width: 3 }]
     .concat(D.benchmarks.map((b, i) => ({ name: b.name, key: b.name, color: `--series-${i + 2}`, width: 1.75 })));
 
+  // which searches to count: "wide" (all fight searches) or "names" (both names only)
+  const hasWide = (D.wide_current || []).length && D.benchmarks.some((b) => (b.wide_series || []).length);
+  let MEASURE = hasWide ? "wide" : "names";
+  document.querySelectorAll("[data-measure]").forEach((btn) => {
+    if (!hasWide && btn.dataset.measure === "wide") btn.disabled = true;
+    btn.onclick = () => { MEASURE = btn.dataset.measure; tiles(); runup(); };
+  });
+  const benchSeries = (b) => MEASURE === "wide" ? (b.wide_series || []) : b.series;
+  const currentSeries = () => MEASURE === "wide" ? D.wide_current : D.current;
+  const measureLabel = () => MEASURE === "wide" ? "all fight searches" : "names only";
+
   // tiles
   function tiles() {
+    document.querySelectorAll("[data-measure]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.measure === MEASURE)));
     const L = D.latest;
     const chg = L.prev_index ? (L.scaled_index - L.prev_index) / L.prev_index * 100 : null;
     let h = `<div class="card tile"><div class="label">Scaled index, ${esc(L.date_label)}</div>
@@ -204,10 +237,11 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
     if (wl) h += `<div class="card tile"><div class="label">Wider net, ${esc(L.date_label)}</div>
       <div class="value">${fmt(wl.v)}</div><div class="delta">${(wl.v / L.scaled_index).toFixed(1)}× "fury joshua", incl. "AJ", "fury fight"…</div></div>`;
     for (const b of D.benchmarks) {
-      const p = b.pct_today;
-      h += `<div class="card tile"><div class="label">vs ${esc(b.name)}</div>
+      const p = MEASURE === "wide" ? b.wide_pct_today : b.pct_today;
+      const was = MEASURE === "wide" ? b.wide_at_same_point : b.at_same_point;
+      h += `<div class="card tile"><div class="label">vs ${esc(b.name)} <span class="sub">(${measureLabel()})</span></div>
         <div class="value">${p == null ? "–" : p + "%"}</div>
-        <div class="delta">${p == null ? "no comparable data" : `${p >= 100 ? '<span class="up">▲ ahead</span>' : '<span class="down">▼ behind</span>'} · it was ${fmt(b.at_same_point)} at ${L.days_to_fight} days out`}</div></div>`;
+        <div class="delta">${p == null ? "no comparable data" : `${p >= 100 ? '<span class="up">▲ ahead</span>' : '<span class="down">▼ behind</span>'} · it was ${fmt(was)} at ${L.days_to_fight} days out`}</div></div>`;
     }
     $("tiles").innerHTML = h;
   }
@@ -281,8 +315,9 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
 
   function runup() {
     const series = SERIES.map((s) => {
-      const src = s.key === "current" ? D.current : D.benchmarks.find((b) => b.name === s.key).series;
-      return { ...s, points: src.map((r) => ({ x: -r.dtf, y: r.v })), endLabel: s.key === "current" ? fmt(D.latest.scaled_index) : null };
+      const src = s.key === "current" ? currentSeries() : benchSeries(D.benchmarks.find((b) => b.name === s.key));
+      const last = src.find((r) => r.dtf === D.latest.days_to_fight);
+      return { ...s, points: src.map((r) => ({ x: -r.dtf, y: r.v })), endLabel: s.key === "current" && last ? fmt(last.v) : null };
     });
     const maxY = Math.max(10, ...series.flatMap((s) => s.points.map((p) => p.y || 0)));
     const ticks = [0, 1, 10, 100, 1000, 10000].filter((t) => t <= maxY * 1.5);
