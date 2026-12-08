@@ -2,180 +2,180 @@ window.DASH = {
  "fight_name": "Fury vs Joshua",
  "fight_date": "2026-12-12",
  "fight_date_label": "Sat 12 Dec 2026",
- "updated_uk": "Tue 08 Dec 2026 16:18",
+ "updated_uk": "Tue 08 Dec 2026 16:20",
  "latest": {
   "date": "2026-12-07",
   "date_label": "Mon 07 Dec",
   "days_to_fight": 5,
   "days_to_fight_today": 4,
-  "scaled_index": 142.8,
-  "prev_index": 99.1,
+  "scaled_index": 142.9,
+  "prev_index": 99.5,
   "prev_label": "Sun 06 Dec"
  },
  "current": [
   {
    "dtf": 45,
-   "v": 5.0
+   "v": 4.8
   },
   {
    "dtf": 44,
-   "v": 6.7
+   "v": 6.4
   },
   {
    "dtf": 43,
-   "v": 6.7
+   "v": 6.4
   },
   {
    "dtf": 42,
-   "v": 6.7
+   "v": 8.0
   },
   {
    "dtf": 41,
-   "v": 5.0
+   "v": 4.8
   },
   {
    "dtf": 40,
-   "v": 5.0
+   "v": 4.8
   },
   {
    "dtf": 39,
-   "v": 8.4
+   "v": 8.0
   },
   {
    "dtf": 38,
-   "v": 10.1
+   "v": 9.6
   },
   {
    "dtf": 37,
-   "v": 6.7
+   "v": 6.4
   },
   {
    "dtf": 36,
-   "v": 8.4
+   "v": 9.6
   },
   {
    "dtf": 35,
-   "v": 10.1
+   "v": 9.6
   },
   {
    "dtf": 34,
-   "v": 8.4
+   "v": 9.6
   },
   {
    "dtf": 33,
-   "v": 8.4
+   "v": 8.0
   },
   {
    "dtf": 32,
-   "v": 16.8
+   "v": 16.1
   },
   {
    "dtf": 31,
-   "v": 18.5
+   "v": 17.7
   },
   {
    "dtf": 30,
-   "v": 15.1
+   "v": 14.4
   },
   {
    "dtf": 29,
-   "v": 15.1
+   "v": 16.1
   },
   {
    "dtf": 28,
-   "v": 23.5
+   "v": 24.1
   },
   {
    "dtf": 27,
-   "v": 15.1
+   "v": 14.4
   },
   {
    "dtf": 26,
-   "v": 11.8
+   "v": 11.2
   },
   {
    "dtf": 25,
-   "v": 15.1
+   "v": 14.4
   },
   {
    "dtf": 24,
-   "v": 13.4
+   "v": 14.4
   },
   {
    "dtf": 23,
-   "v": 13.4
+   "v": 12.8
   },
   {
    "dtf": 22,
-   "v": 15.1
+   "v": 14.4
   },
   {
    "dtf": 21,
-   "v": 15.1
+   "v": 14.4
   },
   {
    "dtf": 20,
-   "v": 16.8
+   "v": 16.1
   },
   {
    "dtf": 19,
-   "v": 23.5
+   "v": 24.1
   },
   {
    "dtf": 18,
-   "v": 15.1
+   "v": 14.4
   },
   {
    "dtf": 17,
-   "v": 25.2
+   "v": 25.7
   },
   {
    "dtf": 16,
-   "v": 31.9
+   "v": 32.1
   },
   {
    "dtf": 15,
-   "v": 40.3
+   "v": 41.7
   },
   {
    "dtf": 14,
-   "v": 45.4
+   "v": 45.0
   },
   {
    "dtf": 13,
-   "v": 37.0
+   "v": 36.9
   },
   {
    "dtf": 12,
-   "v": 31.9
+   "v": 32.1
   },
   {
    "dtf": 11,
-   "v": 43.7
+   "v": 43.3
   },
   {
    "dtf": 10,
-   "v": 42.0
+   "v": 41.7
   },
   {
    "dtf": 9,
-   "v": 48.7
+   "v": 49.8
   },
   {
    "dtf": 8,
-   "v": 67.2
+   "v": 67.4
   },
   {
    "dtf": 7,
-   "v": 102.5
+   "v": 102.8
   },
   {
    "dtf": 6,
-   "v": 99.1
+   "v": 99.5
   },
   {
    "dtf": 5,
-   "v": 142.8
+   "v": 142.9
   }
  ],
  "benchmarks": [
@@ -1597,7 +1597,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-06T22:00:00+00:00",
-   "v": 37,
+   "v": 38,
    "event": ""
   },
   {
@@ -1622,7 +1622,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-07T03:00:00+00:00",
-   "v": 24,
+   "v": 23,
    "event": "Face-off (Mon 07 Dec)"
   },
   {
@@ -1792,7 +1792,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-08T13:00:00+00:00",
-   "v": 65,
+   "v": 64,
    "event": ""
   },
   {
@@ -1802,7 +1802,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-08T15:00:00+00:00",
-   "v": 53,
+   "v": 60,
    "event": ""
   },
   {
@@ -1851,27 +1851,31 @@ window.DASH = {
  "rising": [
   {
    "query": "fury joshua fight purse split",
-   "rise": 19250
-  },
-  {
-   "query": "tyson fury knockout prediction joshua",
-   "rise": 3300
+   "rise": 19100
   },
   {
    "query": "tyson fury anthony joshua fight predictions",
-   "rise": 2200
+   "rise": 15850
   },
   {
-   "query": "anthony joshua vs tyson fury fight time",
-   "rise": 300
+   "query": "tyson fury knockout prediction joshua",
+   "rise": 3150
   },
   {
-   "query": "joshua vs fury fight time",
+   "query": "tyson fury vs anthony joshua fight time",
+   "rise": 250
+  },
+  {
+   "query": "what time does fury v joshua start",
    "rise": 180
   },
   {
-   "query": "what time is the tyson fury anthony joshua fight",
+   "query": "fury vs joshua fight time",
    "rise": 170
+  },
+  {
+   "query": "what time is the tyson fury anthony joshua fight",
+   "rise": 160
   },
   {
    "query": "is the fury joshua fight free on netflix",
@@ -1879,15 +1883,11 @@ window.DASH = {
   },
   {
    "query": "tyson fury vs anthony joshua time",
-   "rise": 160
+   "rise": 150
   },
   {
-   "query": "what time is anthony joshua vs tyson fury",
-   "rise": 160
-  },
-  {
-   "query": "how to watch fury v joshua",
-   "rise": 140
+   "query": "what time is tyson fury vs anthony joshua",
+   "rise": 150
   }
  ],
  "tracker": [
@@ -1895,7 +1895,7 @@ window.DASH = {
    "date": "2026-12-08",
    "data_date": "2026-12-07",
    "days_to_fight": "5",
-   "scaled_index": "142.8",
+   "scaled_index": "142.9",
    "vs": [
     "123",
     "558",
