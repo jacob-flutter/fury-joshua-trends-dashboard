@@ -9,7 +9,7 @@
   color-scheme: light;
   --page: #f6f6f4; --surface-1: #ffffff; --border: #e3e3e0; --grid: #ececea;
   --text-primary: #191919; --text-secondary: #666666;
-  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac; --series-6: #008a17; --series-7: #6a4ce2; --series-8: #ec4647;
   --good: #006c10; --bad: #c22f30; --event: #8a8a8a;
 }
 @media (prefers-color-scheme: dark) {
@@ -17,7 +17,7 @@
     color-scheme: dark;
     --page: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
     --text-primary: #efefef; --text-secondary: #9c9c9c;
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
     --good: #0aac23; --bad: #eb6263; --event: #777777;
   }
 }
@@ -25,7 +25,7 @@
   color-scheme: dark;
   --page: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
   --text-primary: #efefef; --text-secondary: #9c9c9c;
-  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b;
+  --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23; --series-7: #9887ef; --series-8: #eb6263;
   --good: #0aac23; --bad: #eb6263; --event: #777777;
 }
 * { box-sizing: border-box; }
@@ -56,6 +56,8 @@ h2 { font-size: 15px; margin: 0 0 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 10px; font-size: 12.5px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.legend button { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 2px 0; font: inherit; color: var(--text-primary); cursor: pointer; }
+.legend button[aria-pressed="false"] { color: var(--text-secondary); text-decoration: line-through; opacity: .55; }
 .tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
   border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
   white-space: nowrap; display: none; z-index: 2; }
@@ -313,6 +315,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
     hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("opacity", 0); dots.forEach((d) => d.setAttribute("opacity", 0)); });
   }
 
+  const HIDDEN = new Set();
   function runup() {
     const series = SERIES.map((s) => {
       const src = s.key === "current" ? currentSeries() : benchSeries(D.benchmarks.find((b) => b.name === s.key));
@@ -321,10 +324,15 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
     });
     const maxY = Math.max(10, ...series.flatMap((s) => s.points.map((p) => p.y || 0)));
     const ticks = [0, 1, 10, 100, 1000, 10000].filter((t) => t <= maxY * 1.5);
-    $("runupLegend").innerHTML = SERIES.map((s) => `<span><i style="background:${css(s.color)};height:${s.width > 2 ? 4 : 3}px"></i>${esc(s.name)}</span>`).join("");
+    $("runupLegend").innerHTML = SERIES.map((s) => `<button type="button" data-key="${esc(s.key)}" aria-pressed="${!HIDDEN.has(s.key)}" title="Click to show or hide"><i style="background:${css(s.color)};height:${s.width > 2 ? 4 : 3}px"></i>${esc(s.name)}</button>`).join("")
+      + '<span class="sub" style="font-size:12px">· click a fight to show or hide it</span>';
+    $("runupLegend").querySelectorAll("button").forEach((btn) => btn.onclick = () => {
+      HIDDEN.has(btn.dataset.key) ? HIDDEN.delete(btn.dataset.key) : HIDDEN.add(btn.dataset.key); runup();
+    });
+    const shown = series.filter((s) => !HIDDEN.has(s.key));
     lineChart($("runup"), {
-      label: "Scaled search index by days to fight, Fury vs Joshua compared with four past fights",
-      height: 320, rightPad: 48, series,
+      label: `Scaled search index by days to fight, Fury vs Joshua compared with ${D.benchmarks.length} past fights`,
+      height: 340, rightPad: 48, series: shown,
       xDomain: [-45, 1], yDomain: [0, maxY * 1.2],
       yT: (v) => Math.log10(1 + v), yTicks: ticks, yFmt: (t) => t.toLocaleString("en-GB"),
       xTicks: [-45, -40, -35, -30, -25, -20, -15, -10, -5, 0], xFmt: (t) => t === 0 ? "Fight" : `${-t}d`,
