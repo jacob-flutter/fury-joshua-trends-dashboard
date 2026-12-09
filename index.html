@@ -213,7 +213,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
 
   // series: Fury vs Joshua first, then benchmarks, fixed colour order
   const SERIES = [{ name: D.fight_name, key: "current", color: "--series-1", width: 3 }]
-    .concat(D.benchmarks.map((b, i) => ({ name: b.name, key: b.name, color: `--series-${i + 2}`, width: 1.75 })));
+    .concat(D.benchmarks.map((b, i) => ({ name: b.name, key: b.name, color: `--series-${(i % 7) + 2}`, width: 1.75, dash: i >= 7 })));
 
   // which searches to count: "wide" (all fight searches) or "names" (both names only)
   const hasWide = (D.wide_current || []).length && D.benchmarks.some((b) => (b.wide_series || []).length);
@@ -276,7 +276,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
       const pts = s.points.filter((p) => p.y != null);
       if (!pts.length) continue;
       el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${X(p.x).toFixed(1)},${Y(p.y).toFixed(1)}`).join(""),
-        fill: "none", stroke: css(s.color), "stroke-width": s.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+        fill: "none", stroke: css(s.color), "stroke-width": s.width || 2, "stroke-linejoin": "round", "stroke-linecap": "round", ...(s.dash ? { "stroke-dasharray": "6 4" } : {}) }, svg);
       if (s.endLabel) {
         const last = pts[pts.length - 1];
         el("circle", { cx: X(last.x), cy: Y(last.y), r: 4, fill: css(s.color), stroke: css("--surface-1"), "stroke-width": 2 }, svg);
@@ -323,7 +323,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
     });
     const maxY = Math.max(10, ...series.flatMap((s) => s.points.map((p) => p.y || 0)));
     const ticks = [0, 1, 10, 100, 1000, 10000].filter((t) => t <= maxY * 1.5);
-    $("runupLegend").innerHTML = SERIES.map((s) => `<button type="button" data-key="${esc(s.key)}" aria-pressed="${!HIDDEN.has(s.key)}" title="Click to show or hide"><i style="background:${css(s.color)};height:${s.width > 2 ? 4 : 3}px"></i>${esc(s.name)}</button>`).join("")
+    $("runupLegend").innerHTML = SERIES.map((s) => `<button type="button" data-key="${esc(s.key)}" aria-pressed="${!HIDDEN.has(s.key)}" title="Click to show or hide"><i style="${s.dash ? `background:repeating-linear-gradient(90deg,${css(s.color)} 0 5px,transparent 5px 8px)` : `background:${css(s.color)}`};height:${s.width > 2 ? 4 : 3}px"></i>${esc(s.name)}</button>`).join("")
       + '<span class="sub" style="font-size:12px">· click a fight to show or hide it</span>';
     $("runupLegend").querySelectorAll("button").forEach((btn) => btn.onclick = () => {
       HIDDEN.has(btn.dataset.key) ? HIDDEN.delete(btn.dataset.key) : HIDDEN.add(btn.dataset.key); runup();
