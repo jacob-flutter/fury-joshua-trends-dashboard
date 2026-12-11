@@ -115,7 +115,7 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
   <div class="tiles" id="tiles"></div>
 
   <div class="card section" id="fightDayCard" style="display:none">
-    <h2>Fight day, hour by hour<span class="info" tabindex="0" role="button" aria-label="About this section">i<span class="pop"><b>What it shows:</b> fight day hour by hour (UK time), from 06:00 Friday through the ~01:00 ring walk to 05:00 Saturday, next to the same hours on the two days before.<br><br><b>Scale:</b> all three lines come from one Google request, so they share a scale: 100 = the busiest hour of the last 7 days.<br><b>"vs same hours":</b> fight day so far compared with the same hours the day before.<br><br><b>Freshness:</b> Google's hourly data runs a few hours behind, and the latest hour is still filling in. Updates each time the tracker runs.<br><br><b>Source:</b> Google Trends, UK, hourly.</span></span></h2>
+    <h2>Fight day, hour by hour, vs past fights<span class="info" tabindex="0" role="button" aria-label="About this section">i<span class="pop"><b>What it shows:</b> fight day hour by hour, next to the same hours of past top fights. Every fight is lined up on its own ring walk, so "0" is the ring walk for each one (Fury vs Joshua: ~01:00 UK Sat).<br><br><b>Searches counted:</b> all fight searches (the wider net), not just the two names.<br><b>Scale:</b> the same as the run-up chart. An hour at 1,000 searched at a pace that would add up to a 1,000 day.<br><b>"vs past fights":</b> Fury vs Joshua's hours so far added up, compared with the same hours of each past fight.<br><br><b>Good to know:</b> past ring-walk times are approximate. Google's hourly data runs a few hours behind, and the latest hour is still filling in.<br><br><b>Source:</b> Google Trends, UK, hourly.</span></span></h2>
     <p class="note" id="fightDayNote"></p>
     <div class="tiles" id="fightDayTiles" style="margin-bottom:6px"></div>
     <div class="legend" id="fightDayLegend"></div>
@@ -465,25 +465,37 @@ footer { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
     $("history").innerHTML = h + "</tbody></table>" + (H.dates.length < 2 ? '<p class="note" style="margin-top:8px">One column so far: the next runs add a column each day.</p>' : "");
   }
 
+  const FD_HIDDEN = new Set();
   function fightDay() {
     const F = D.fight_day;
-    if (!F) return;
+    if (!F || !F.fights) return;
     $("fightDayCard").style.display = "";
-    const hl = (i) => `${String((F.start_hour + i) % 24).padStart(2, "0")}:00`;
-    const S = F.windows.map((w, k) => ({ name: w.label, color: ["--series-1", "--series-2", "--series-3"][k], width: k === 0 ? 3 : 1.75,
-      points: w.points.filter((p) => p.v != null).map((p) => ({ x: p.i, y: p.v })) }));
-    $("fightDayLegend").innerHTML = S.map((s) => `<span><i style="background:${css(s.color)};height:${s.width > 2 ? 4 : 3}px"></i>${esc(s.name)}</span>`).join("");
-    const vsTxt = Object.entries(F.vs_same_hours).filter(([, v]) => v != null);
-    let t = `<div class="card tile"><div class="label">Busiest hour so far</div><div class="value">${esc(F.peak.hour)}</div><div class="delta">score ${F.peak.v} of 100</div></div>
-      <div class="card tile"><div class="label">Latest hour</div><div class="value">${esc(F.latest.hour)}</div><div class="delta">score ${F.latest.v} (may still be filling in)</div></div>`;
-    for (const [lab, v] of vsTxt) t += `<div class="card tile"><div class="label">vs same hours, ${esc(lab)}</div><div class="value">${v}%</div><div class="delta">${v >= 100 ? '<span class="up">▲ busier</span>' : '<span class="down">▼ quieter</span>'} over ${F.hours_so_far} hours</div></div>`;
+    const style = (name) => SERIES.find((s) => s.name === name) || SERIES[0];
+    const S = F.fights.map((f) => { const st = style(f.name); return { key: f.name, name: f.name, color: st.color, width: st.width, dash: st.dash,
+      points: f.points.map((p) => ({ x: p.h, y: p.v })) }; });
+    $("fightDayLegend").innerHTML = S.map((s) => `<button type="button" data-key="${esc(s.key)}" aria-pressed="${!FD_HIDDEN.has(s.key)}" title="Click to show or hide"><i style="${s.dash ? `background:repeating-linear-gradient(90deg,${css(s.color)} 0 5px,transparent 5px 8px)` : `background:${css(s.color)}`};height:${s.width > 2 ? 4 : 3}px"></i>${esc(s.name)}</button>`).join("");
+    $("fightDayLegend").querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
+      FD_HIDDEN.has(btn.dataset.key) ? FD_HIDDEN.delete(btn.dataset.key) : FD_HIDDEN.add(btn.dataset.key); fightDay();
+    }));
+    const vs = F.vs_same_hours.filter((r) => r.pct != null).sort((a, b) => a.pct - b.pct);
+    const ahead = vs.filter((r) => r.pct >= 100).length;
+    const behind = vs.filter((r) => r.pct < 100);
+    let t = `<div class="card tile"><div class="label">Busiest hour so far</div><div class="value">${esc(F.peak.clock)}</div><div class="delta">score ${fmt(F.peak.v)}</div></div>
+      <div class="card tile"><div class="label">Latest hour</div><div class="value">${esc(F.latest.clock)}</div><div class="delta">score ${fmt(F.latest.v)} (may still be filling in)</div></div>
+      <div class="card tile"><div class="label">vs past fights, same hours</div><div class="value">Ahead of ${ahead} of ${vs.length}</div><div class="delta">${behind.length ? `behind: ${behind.map((r) => `${esc(r.name)} (${r.pct}%)`).join(", ")}` : '<span class="up">▲ ahead of every past fight</span>'}</div></div>`;
     $("fightDayTiles").innerHTML = t;
-    $("fightDayNote").textContent = `UK time, 06:00 Friday to 05:00 Saturday. 100 = busiest hour of the last 7 days. Data so far: ${F.hours_so_far} of 24 hours.`;
+    const rel = (h) => h === 0 ? "ring walk" : `${Math.abs(h)}h ${h < 0 ? "before" : "after"} ring walk`;
+    const fjClock = (h) => `${String((F.ring_walk_hour + h + 48) % 24).padStart(2, "0")}:00`;
+    $("fightDayNote").textContent = `Lined up by hours to each fight's ring walk. Fury vs Joshua data so far: ${F.hours_so_far} of ${F.before + F.after + 1} hours (06:00 Fri to 05:00 Sat UK).`;
+    const shown = S.filter((s) => !FD_HIDDEN.has(s.key));
+    const maxY = Math.max(10, ...shown.flatMap((s) => s.points.map((p) => p.y)));
     lineChart($("fightDay"), {
-      label: "Hourly searches on fight day compared with the two days before", height: 260, series: S,
-      xDomain: [0, 23], yDomain: [0, 100], yT: (v) => v, yTicks: [0, 25, 50, 75, 100], yFmt: String,
-      xTicks: [0, 3, 6, 9, 12, 15, 18, 21], xFmt: hl, vFmt: String, tipTitle: hl,
-      markers: [{ x: F.ring_walk_i, label: "Ring walk ~01:00" }],
+      label: "Hourly fight searches on fight day compared with past fights, lined up on the ring walk", height: 300, series: shown,
+      xDomain: [-F.before, F.after], yDomain: [0, maxY * 1.2], yT: (v) => Math.log10(1 + v),
+      yTicks: [0, 1, 10, 100, 1000, 10000, 100000].filter((v) => v <= maxY * 1.5), yFmt: (v) => v.toLocaleString("en-GB"),
+      xTicks: [-18, -15, -12, -9, -6, -3, 0, 3], xFmt: (h) => h === 0 ? "Ring walk" : (h > 0 ? "+" : "") + h + "h",
+      vFmt: fmt, tipTitle: (h) => `${rel(h)} (FvJ ${fjClock(h)})`,
+      markers: [{ x: 0, label: "Ring walk" }],
     });
   }
 
