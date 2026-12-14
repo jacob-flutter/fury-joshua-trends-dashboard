@@ -2,16 +2,16 @@ window.DASH = {
  "fight_name": "Fury vs Joshua",
  "fight_date": "2026-12-12",
  "fight_date_label": "Sat 12 Dec 2026",
- "updated_uk": "Sun 13 Dec 2026 17:29",
+ "updated_uk": "Mon 14 Dec 2026 11:21",
  "latest": {
-  "date": "2026-12-12",
-  "date_label": "Sat 12 Dec",
-  "days_to_fight": 0,
+  "date": "2026-12-13",
+  "date_label": "Sun 13 Dec",
+  "days_to_fight": -1,
   "days_to_fight_today": 0,
-  "days_to_fight_night": -2,
-  "scaled_index": 1902.8,
-  "prev_index": 1560.3,
-  "prev_label": "Fri 11 Dec"
+  "days_to_fight_night": -3,
+  "scaled_index": 102.6,
+  "prev_index": 2052.4,
+  "prev_label": "Sat 12 Dec"
  },
  "current": [
   {
@@ -44,7 +44,7 @@ window.DASH = {
   },
   {
    "dtf": 38,
-   "v": 19.0
+   "v": 0.0
   },
   {
    "dtf": 37,
@@ -56,11 +56,11 @@ window.DASH = {
   },
   {
    "dtf": 35,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 34,
-   "v": 19.0
+   "v": 0.0
   },
   {
    "dtf": 33,
@@ -68,135 +68,139 @@ window.DASH = {
   },
   {
    "dtf": 32,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 31,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 30,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 29,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 28,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 27,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 26,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 25,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 24,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 23,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 22,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 21,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 20,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 19,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 18,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 17,
-   "v": 19.0
+   "v": 20.5
   },
   {
    "dtf": 16,
-   "v": 38.1
+   "v": 41.0
   },
   {
    "dtf": 15,
-   "v": 38.1
+   "v": 41.0
   },
   {
    "dtf": 14,
-   "v": 38.1
+   "v": 41.0
   },
   {
    "dtf": 13,
-   "v": 38.1
+   "v": 41.0
   },
   {
    "dtf": 12,
-   "v": 38.1
+   "v": 41.0
   },
   {
    "dtf": 11,
-   "v": 38.1
+   "v": 41.0
   },
   {
    "dtf": 10,
-   "v": 38.1
+   "v": 41.0
   },
   {
    "dtf": 9,
-   "v": 57.1
+   "v": 61.6
   },
   {
    "dtf": 8,
-   "v": 76.1
+   "v": 61.6
   },
   {
    "dtf": 7,
-   "v": 114.2
+   "v": 102.6
   },
   {
    "dtf": 6,
-   "v": 95.1
+   "v": 102.6
   },
   {
    "dtf": 5,
-   "v": 152.2
+   "v": 143.7
   },
   {
    "dtf": 4,
-   "v": 190.3
+   "v": 184.7
   },
   {
    "dtf": 3,
-   "v": 285.4
+   "v": 266.8
   },
   {
    "dtf": 2,
-   "v": 380.6
+   "v": 369.4
   },
   {
    "dtf": 1,
-   "v": 1560.3
+   "v": 1559.8
   },
   {
    "dtf": 0,
-   "v": 1902.8
+   "v": 2052.4
+  },
+  {
+   "dtf": -1,
+   "v": 102.6
   }
  ],
  "wide_current": [
@@ -242,11 +246,11 @@ window.DASH = {
   },
   {
    "dtf": 35,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 34,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 33,
@@ -254,135 +258,139 @@ window.DASH = {
   },
   {
    "dtf": 32,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 31,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 30,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 29,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 28,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 27,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 26,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 25,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 24,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 23,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 22,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 21,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 20,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 19,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 18,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 17,
-   "v": 31.8
+   "v": 32.0
   },
   {
    "dtf": 16,
-   "v": 63.5
+   "v": 63.9
   },
   {
    "dtf": 15,
-   "v": 63.5
+   "v": 63.9
   },
   {
    "dtf": 14,
-   "v": 95.3
+   "v": 95.9
   },
   {
    "dtf": 13,
-   "v": 63.5
+   "v": 63.9
   },
   {
    "dtf": 12,
-   "v": 63.5
+   "v": 63.9
   },
   {
    "dtf": 11,
-   "v": 63.5
+   "v": 63.9
   },
   {
    "dtf": 10,
-   "v": 63.5
+   "v": 63.9
   },
   {
    "dtf": 9,
-   "v": 95.3
+   "v": 95.9
   },
   {
    "dtf": 8,
-   "v": 127.0
+   "v": 127.9
   },
   {
    "dtf": 7,
-   "v": 158.8
+   "v": 159.9
   },
   {
    "dtf": 6,
-   "v": 158.8
+   "v": 159.9
   },
   {
    "dtf": 5,
-   "v": 254.1
+   "v": 255.8
   },
   {
    "dtf": 4,
-   "v": 349.3
+   "v": 319.7
   },
   {
    "dtf": 3,
-   "v": 476.4
+   "v": 447.6
   },
   {
    "dtf": 2,
-   "v": 666.9
+   "v": 671.4
   },
   {
    "dtf": 1,
-   "v": 2731.1
+   "v": 2717.7
   },
   {
    "dtf": 0,
-   "v": 3175.7
+   "v": 3197.3
+  },
+  {
+   "dtf": -1,
+   "v": 159.9
   }
  ],
  "fight_term": "fury joshua",
@@ -393,8 +401,8 @@ window.DASH = {
    "fight_date": "2024-05-18",
    "term": "fury usyk",
    "wide_term": "fury usyk + fury fight + usyk fight",
-   "at_same_point": 3600.0,
-   "pct_today": 53,
+   "at_same_point": 1044.0,
+   "pct_today": 10,
    "series": [
     {
      "dtf": 45,
@@ -585,8 +593,8 @@ window.DASH = {
      "v": 1044.0
     }
    ],
-   "wide_at_same_point": 5000.0,
-   "wide_pct_today": 64,
+   "wide_at_same_point": 1350.0,
+   "wide_pct_today": 12,
    "wide_series": [
     {
      "dtf": 45,
@@ -783,8 +791,8 @@ window.DASH = {
    "fight_date": "2024-09-21",
    "term": "joshua dubois",
    "wide_term": "joshua dubois + aj dubois + joshua fight + dubois fight + aj fight",
-   "at_same_point": 1084.3,
-   "pct_today": 175,
+   "at_same_point": 281.9,
+   "pct_today": 36,
    "series": [
     {
      "dtf": 45,
@@ -975,8 +983,8 @@ window.DASH = {
      "v": 281.9
     }
    ],
-   "wide_at_same_point": 1914.9,
-   "wide_pct_today": 166,
+   "wide_at_same_point": 459.6,
+   "wide_pct_today": 35,
    "wide_series": [
     {
      "dtf": 45,
@@ -1173,8 +1181,8 @@ window.DASH = {
    "fight_date": "2024-12-21",
    "term": "fury usyk",
    "wide_term": "fury usyk + fury fight + usyk fight",
-   "at_same_point": 3461.5,
-   "pct_today": 55,
+   "at_same_point": 830.8,
+   "pct_today": 12,
    "series": [
     {
      "dtf": 45,
@@ -1365,8 +1373,8 @@ window.DASH = {
      "v": 830.8
     }
    ],
-   "wide_at_same_point": 4285.7,
-   "wide_pct_today": 74,
+   "wide_at_same_point": 1028.6,
+   "wide_pct_today": 16,
    "wide_series": [
     {
      "dtf": 45,
@@ -1563,8 +1571,8 @@ window.DASH = {
    "fight_date": "2021-10-10",
    "term": "fury wilder",
    "wide_term": "fury wilder + fury fight + wilder fight",
-   "at_same_point": 2307.7,
-   "pct_today": 82,
+   "at_same_point": 161.5,
+   "pct_today": 64,
    "series": [
     {
      "dtf": 45,
@@ -1755,8 +1763,8 @@ window.DASH = {
      "v": 161.5
     }
    ],
-   "wide_at_same_point": 2647.1,
-   "wide_pct_today": 120,
+   "wide_at_same_point": 185.3,
+   "wide_pct_today": 86,
    "wide_series": [
     {
      "dtf": 45,
@@ -1953,8 +1961,8 @@ window.DASH = {
    "fight_date": "2021-09-25",
    "term": "joshua usyk",
    "wide_term": "joshua usyk + aj usyk + joshua fight + usyk fight + aj fight",
-   "at_same_point": 1168.8,
-   "pct_today": 163,
+   "at_same_point": 350.6,
+   "pct_today": 29,
    "series": [
     {
      "dtf": 45,
@@ -2145,8 +2153,8 @@ window.DASH = {
      "v": 350.6
     }
    ],
-   "wide_at_same_point": 2368.4,
-   "wide_pct_today": 134,
+   "wide_at_same_point": 615.8,
+   "wide_pct_today": 26,
    "wide_series": [
     {
      "dtf": 45,
@@ -2343,8 +2351,8 @@ window.DASH = {
    "fight_date": "2025-04-26",
    "term": "benn eubank",
    "wide_term": "benn eubank + benn fight + eubank fight",
-   "at_same_point": 2142.9,
-   "pct_today": 89,
+   "at_same_point": 428.6,
+   "pct_today": 24,
    "series": [
     {
      "dtf": 45,
@@ -2535,8 +2543,8 @@ window.DASH = {
      "v": 428.6
     }
    ],
-   "wide_at_same_point": 2368.4,
-   "wide_pct_today": 134,
+   "wide_at_same_point": 497.4,
+   "wide_pct_today": 32,
    "wide_series": [
     {
      "dtf": 45,
@@ -2733,8 +2741,8 @@ window.DASH = {
    "fight_date": "2019-12-07",
    "term": "joshua ruiz",
    "wide_term": "joshua ruiz + aj ruiz + joshua fight + ruiz fight + aj fight",
-   "at_same_point": 2571.4,
-   "pct_today": 74,
+   "at_same_point": 437.1,
+   "pct_today": 23,
    "series": [
     {
      "dtf": 45,
@@ -2925,8 +2933,8 @@ window.DASH = {
      "v": 437.1
     }
    ],
-   "wide_at_same_point": 4736.8,
-   "wide_pct_today": 67,
+   "wide_at_same_point": 710.5,
+   "wide_pct_today": 23,
    "wide_series": [
     {
      "dtf": 45,
@@ -3123,8 +3131,8 @@ window.DASH = {
    "fight_date": "2024-11-16",
    "term": "paul tyson",
    "wide_term": "paul tyson + mike tyson fight + jake paul fight",
-   "at_same_point": 3461.5,
-   "pct_today": 55,
+   "at_same_point": 173.1,
+   "pct_today": 59,
    "series": [
     {
      "dtf": 45,
@@ -3315,8 +3323,8 @@ window.DASH = {
      "v": 173.1
     }
    ],
-   "wide_at_same_point": 3913.0,
-   "wide_pct_today": 81,
+   "wide_at_same_point": 195.7,
+   "wide_pct_today": 82,
    "wide_series": [
     {
      "dtf": 45,
@@ -3513,8 +3521,8 @@ window.DASH = {
    "fight_date": "2025-12-20",
    "term": "paul joshua",
    "wide_term": "paul joshua + aj paul + joshua fight + jake paul fight + aj fight",
-   "at_same_point": 1698.1,
-   "pct_today": 112,
+   "at_same_point": 118.9,
+   "pct_today": 86,
    "series": [
     {
      "dtf": 45,
@@ -3705,8 +3713,8 @@ window.DASH = {
      "v": 118.9
     }
    ],
-   "wide_at_same_point": 3000.0,
-   "wide_pct_today": 106,
+   "wide_at_same_point": 210.0,
+   "wide_pct_today": 76,
    "wide_series": [
     {
      "dtf": 45,
@@ -3900,96 +3908,6 @@ window.DASH = {
   }
  ],
  "hourly": [
-  {
-   "t": "2026-12-06T17:00:00+00:00",
-   "v": 1,
-   "event": ""
-  },
-  {
-   "t": "2026-12-06T18:00:00+00:00",
-   "v": 1,
-   "event": ""
-  },
-  {
-   "t": "2026-12-06T19:00:00+00:00",
-   "v": 1,
-   "event": ""
-  },
-  {
-   "t": "2026-12-06T20:00:00+00:00",
-   "v": 1,
-   "event": ""
-  },
-  {
-   "t": "2026-12-06T21:00:00+00:00",
-   "v": 1,
-   "event": ""
-  },
-  {
-   "t": "2026-12-06T22:00:00+00:00",
-   "v": 1,
-   "event": ""
-  },
-  {
-   "t": "2026-12-06T23:00:00+00:00",
-   "v": 1,
-   "event": ""
-  },
-  {
-   "t": "2026-12-07T00:00:00+00:00",
-   "v": 0,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T01:00:00+00:00",
-   "v": 0,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T02:00:00+00:00",
-   "v": 0,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T03:00:00+00:00",
-   "v": 0,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T04:00:00+00:00",
-   "v": 0,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T05:00:00+00:00",
-   "v": 1,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T06:00:00+00:00",
-   "v": 1,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T07:00:00+00:00",
-   "v": 1,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T08:00:00+00:00",
-   "v": 1,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T09:00:00+00:00",
-   "v": 1,
-   "event": "Face-off (Mon 07 Dec)"
-  },
-  {
-   "t": "2026-12-07T10:00:00+00:00",
-   "v": 1,
-   "event": "Face-off (Mon 07 Dec)"
-  },
   {
    "t": "2026-12-07T11:00:00+00:00",
    "v": 1,
@@ -4272,7 +4190,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-09T19:00:00+00:00",
-   "v": 2,
+   "v": 3,
    "event": ""
   },
   {
@@ -4287,7 +4205,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-09T22:00:00+00:00",
-   "v": 2,
+   "v": 3,
    "event": ""
   },
   {
@@ -4332,7 +4250,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-10T07:00:00+00:00",
-   "v": 2,
+   "v": 3,
    "event": ""
   },
   {
@@ -4427,7 +4345,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-11T02:00:00+00:00",
-   "v": 3,
+   "v": 4,
    "event": ""
   },
   {
@@ -4437,7 +4355,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-11T04:00:00+00:00",
-   "v": 3,
+   "v": 4,
    "event": ""
   },
   {
@@ -4452,7 +4370,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-11T07:00:00+00:00",
-   "v": 5,
+   "v": 6,
    "event": ""
   },
   {
@@ -4502,17 +4420,17 @@ window.DASH = {
   },
   {
    "t": "2026-12-11T17:00:00+00:00",
-   "v": 9,
+   "v": 10,
    "event": ""
   },
   {
    "t": "2026-12-11T18:00:00+00:00",
-   "v": 12,
+   "v": 13,
    "event": ""
   },
   {
    "t": "2026-12-11T19:00:00+00:00",
-   "v": 12,
+   "v": 13,
    "event": ""
   },
   {
@@ -4522,22 +4440,22 @@ window.DASH = {
   },
   {
    "t": "2026-12-11T21:00:00+00:00",
-   "v": 15,
+   "v": 16,
    "event": ""
   },
   {
    "t": "2026-12-11T22:00:00+00:00",
-   "v": 22,
+   "v": 23,
    "event": "Ring walk (Sat 12 Dec 01:00)"
   },
   {
    "t": "2026-12-11T23:00:00+00:00",
-   "v": 40,
+   "v": 41,
    "event": "Ring walk (Sat 12 Dec 01:00)"
   },
   {
    "t": "2026-12-12T00:00:00+00:00",
-   "v": 57,
+   "v": 60,
    "event": "Ring walk (Sat 12 Dec 01:00)"
   },
   {
@@ -4557,12 +4475,12 @@ window.DASH = {
   },
   {
    "t": "2026-12-12T04:00:00+00:00",
-   "v": 48,
+   "v": 50,
    "event": "Ring walk (Sat 12 Dec 01:00)"
   },
   {
    "t": "2026-12-12T05:00:00+00:00",
-   "v": 50,
+   "v": 49,
    "event": ""
   },
   {
@@ -4577,7 +4495,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-12T08:00:00+00:00",
-   "v": 32,
+   "v": 31,
    "event": ""
   },
   {
@@ -4592,7 +4510,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-12T11:00:00+00:00",
-   "v": 8,
+   "v": 9,
    "event": ""
   },
   {
@@ -4637,12 +4555,12 @@ window.DASH = {
   },
   {
    "t": "2026-12-12T20:00:00+00:00",
-   "v": 1,
+   "v": 2,
    "event": ""
   },
   {
    "t": "2026-12-12T21:00:00+00:00",
-   "v": 1,
+   "v": 2,
    "event": ""
   },
   {
@@ -4652,7 +4570,7 @@ window.DASH = {
   },
   {
    "t": "2026-12-12T23:00:00+00:00",
-   "v": 1,
+   "v": 2,
    "event": ""
   },
   {
@@ -4744,6 +4662,96 @@ window.DASH = {
    "t": "2026-12-13T17:00:00+00:00",
    "v": 0,
    "event": ""
+  },
+  {
+   "t": "2026-12-13T18:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-13T19:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-13T20:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-13T21:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-13T22:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-13T23:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T00:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T01:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T02:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T03:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T04:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T05:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T06:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T07:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T08:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T09:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T10:00:00+00:00",
+   "v": 0,
+   "event": ""
+  },
+  {
+   "t": "2026-12-14T11:00:00+00:00",
+   "v": 0,
+   "event": ""
   }
  ],
  "events": [
@@ -4752,7 +4760,7 @@ window.DASH = {
    "t": "2026-12-07T12:00:00+00:00",
    "when": "Mon 07 Dec (all day)",
    "peak": 1,
-   "peak_at": "Mon 05:00",
+   "peak_at": "Mon 11:00",
    "status": ""
   },
   {
@@ -4781,88 +4789,73 @@ window.DASH = {
   }
  ],
  "spike": {
-  "text": "Sat 12 Dec 18:00 (score 2). Not near a scheduled fight-week event."
+  "text": "Sun 13 Dec 12:00 (score 1). Not near a scheduled fight-week event."
  },
  "rising": [
   {
-   "query": "usyk joshua tyson fury chances",
-   "rise": 19000,
+   "query": "klitschko on joshua beating fury",
+   "rise": 7350,
+   "group": "Who won / result"
+  },
+  {
+   "query": "haye on fury vs joshua",
+   "rise": 5100,
    "group": "General / names"
   },
   {
    "query": "who won the fight between anthony joshua and tyson fury",
-   "rise": 5600,
-   "group": "Odds & betting"
+   "rise": 4900,
+   "group": "Who won / result"
   },
   {
-   "query": "klitschko on joshua beating fury",
-   "rise": 5150,
-   "group": "General / names"
-  },
-  {
-   "query": "who won the tyson fury and anthony joshua fight",
-   "rise": 3150,
+   "query": "usyk joshua tyson fury chances",
+   "rise": 4000,
    "group": "Predictions"
   },
   {
    "query": "who won between anthony joshua and tyson fury",
-   "rise": 3100,
-   "group": "Odds & betting"
+   "rise": 3400,
+   "group": "Who won / result"
   },
   {
-   "query": "haye on fury vs joshua",
-   "rise": 2850,
-   "group": "General / names"
+   "query": "who won the tyson fury and anthony joshua fight",
+   "rise": 3200,
+   "group": "Who won / result"
   },
   {
    "query": "who won between fury and joshua",
-   "rise": 2100,
-   "group": "Odds & betting"
-  },
-  {
-   "query": "who won the anthony joshua tyson fury fight",
-   "rise": 1950,
-   "group": "Predictions"
+   "rise": 2050,
+   "group": "Who won / result"
   },
   {
    "query": "who won tyson fury or anthony joshua",
-   "rise": 1650,
-   "group": "Predictions"
+   "rise": 1900,
+   "group": "Who won / result"
+  },
+  {
+   "query": "who won the anthony joshua tyson fury fight",
+   "rise": 1700,
+   "group": "Who won / result"
   },
   {
    "query": "who won the fury joshua fight",
    "rise": 1500,
-   "group": "Predictions"
+   "group": "Who won / result"
+  },
+  {
+   "query": "who won anthony joshua vs tyson fury",
+   "rise": 250,
+   "group": "Who won / result"
   },
   {
    "query": "what time is the ring walk for joshua v fury",
-   "rise": 250,
+   "rise": 200,
    "group": "Fight time & how to watch"
-  },
-  {
-   "query": "anthony joshua vs tyson fury who won",
-   "rise": 250,
-   "group": "Predictions"
   },
   {
    "query": "what time does the fury joshua fight start",
-   "rise": 250,
+   "rise": 200,
    "group": "Fight time & how to watch"
-  },
-  {
-   "query": "what time is tyson fury and anthony joshua fight",
-   "rise": 190,
-   "group": "Fight time & how to watch"
-  },
-  {
-   "query": "undercard for fury vs joshua",
-   "rise": 190,
-   "group": "Fight time & how to watch"
-  },
-  {
-   "query": "martin bakole",
-   "rise": 180,
-   "group": "General / names"
   },
   {
    "query": "how much are fury and joshua getting paid",
@@ -4870,44 +4863,59 @@ window.DASH = {
    "group": "Purse & money"
   },
   {
-   "query": "what time does fury v joshua start",
+   "query": "how much will fury and joshua get paid",
    "rise": 160,
-   "group": "Fight time & how to watch"
+   "group": "Purse & money"
   },
   {
-   "query": "what channel is fury v joshua on",
+   "query": "what time is tyson fury and anthony joshua fight",
    "rise": 150,
    "group": "Fight time & how to watch"
   },
   {
-   "query": "what channel is fury v joshua",
+   "query": "fury vs joshua card",
    "rise": 140,
+   "group": "General / names"
+  },
+  {
+   "query": "what time does fury v joshua start",
+   "rise": 130,
    "group": "Fight time & how to watch"
   },
   {
-   "query": "fury vs joshua fight card",
+   "query": "undercard for fury vs joshua",
    "rise": 130,
+   "group": "Fight time & how to watch"
+  },
+  {
+   "query": "anthony joshua age",
+   "rise": 130,
+   "group": "General / names"
+  },
+  {
+   "query": "fury vs joshua fight card",
+   "rise": 120,
    "group": "General / names"
   },
   {
    "query": "tyson fury and anthony joshua fight",
-   "rise": 130,
+   "rise": 120,
    "group": "General / names"
-  },
-  {
-   "query": "when is the fight between anthony joshua and tyson fury",
-   "rise": 130,
-   "group": "Fight time & how to watch"
   },
   {
    "query": "what time is the anthony joshua and tyson fury fight",
-   "rise": 130,
+   "rise": 120,
    "group": "Fight time & how to watch"
   },
   {
-   "query": "fury vs joshua card",
+   "query": "tyson fury age",
    "rise": 120,
    "group": "General / names"
+  },
+  {
+   "query": "what channel is fury v joshua on",
+   "rise": 110,
+   "group": "Fight time & how to watch"
   }
  ],
  "tracker": [
@@ -5000,6 +5008,24 @@ window.DASH = {
     "55",
     "112"
    ]
+  },
+  {
+   "date": "2026-12-14",
+   "data_date": "2026-12-13",
+   "days_to_fight": "-1",
+   "scaled_index": "102.6",
+   "wide_index": "159.9",
+   "vs": [
+    "10",
+    "36",
+    "12",
+    "64",
+    "29",
+    "24",
+    "23",
+    "59",
+    "86"
+   ]
   }
  ],
  "wide": {
@@ -5048,11 +5074,11 @@ window.DASH = {
    },
    {
     "date": "2026-11-07",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-08",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-09",
@@ -5060,135 +5086,139 @@ window.DASH = {
    },
    {
     "date": "2026-11-10",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-11",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-12",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-13",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-14",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-15",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-16",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-17",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-18",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-19",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-20",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-21",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-22",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-23",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-24",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-25",
-    "v": 31.8
+    "v": 32.0
    },
    {
     "date": "2026-11-26",
-    "v": 63.5
+    "v": 63.9
    },
    {
     "date": "2026-11-27",
-    "v": 63.5
+    "v": 63.9
    },
    {
     "date": "2026-11-28",
-    "v": 95.3
+    "v": 95.9
    },
    {
     "date": "2026-11-29",
-    "v": 63.5
+    "v": 63.9
    },
    {
     "date": "2026-11-30",
-    "v": 63.5
+    "v": 63.9
    },
    {
     "date": "2026-12-01",
-    "v": 63.5
+    "v": 63.9
    },
    {
     "date": "2026-12-02",
-    "v": 63.5
+    "v": 63.9
    },
    {
     "date": "2026-12-03",
-    "v": 95.3
+    "v": 95.9
    },
    {
     "date": "2026-12-04",
-    "v": 127.0
+    "v": 127.9
    },
    {
     "date": "2026-12-05",
-    "v": 158.8
+    "v": 159.9
    },
    {
     "date": "2026-12-06",
-    "v": 158.8
+    "v": 159.9
    },
    {
     "date": "2026-12-07",
-    "v": 254.1
+    "v": 255.8
    },
    {
     "date": "2026-12-08",
-    "v": 349.3
+    "v": 319.7
    },
    {
     "date": "2026-12-09",
-    "v": 476.4
+    "v": 447.6
    },
    {
     "date": "2026-12-10",
-    "v": 666.9
+    "v": 671.4
    },
    {
     "date": "2026-12-11",
-    "v": 2731.1
+    "v": 2717.7
    },
    {
     "date": "2026-12-12",
-    "v": 3175.7
+    "v": 3197.3
+   },
+   {
+    "date": "2026-12-13",
+    "v": 159.9
    }
   ],
   "fj_series": [
@@ -5222,7 +5252,7 @@ window.DASH = {
    },
    {
     "date": "2026-11-04",
-    "v": 19.0
+    "v": 0.0
    },
    {
     "date": "2026-11-05",
@@ -5234,11 +5264,11 @@ window.DASH = {
    },
    {
     "date": "2026-11-07",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-08",
-    "v": 19.0
+    "v": 0.0
    },
    {
     "date": "2026-11-09",
@@ -5246,135 +5276,139 @@ window.DASH = {
    },
    {
     "date": "2026-11-10",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-11",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-12",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-13",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-14",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-15",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-16",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-17",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-18",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-19",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-20",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-21",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-22",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-23",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-24",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-25",
-    "v": 19.0
+    "v": 20.5
    },
    {
     "date": "2026-11-26",
-    "v": 38.1
+    "v": 41.0
    },
    {
     "date": "2026-11-27",
-    "v": 38.1
+    "v": 41.0
    },
    {
     "date": "2026-11-28",
-    "v": 38.1
+    "v": 41.0
    },
    {
     "date": "2026-11-29",
-    "v": 38.1
+    "v": 41.0
    },
    {
     "date": "2026-11-30",
-    "v": 38.1
+    "v": 41.0
    },
    {
     "date": "2026-12-01",
-    "v": 38.1
+    "v": 41.0
    },
    {
     "date": "2026-12-02",
-    "v": 38.1
+    "v": 41.0
    },
    {
     "date": "2026-12-03",
-    "v": 57.1
+    "v": 61.6
    },
    {
     "date": "2026-12-04",
-    "v": 76.1
+    "v": 61.6
    },
    {
     "date": "2026-12-05",
-    "v": 114.2
+    "v": 102.6
    },
    {
     "date": "2026-12-06",
-    "v": 95.1
+    "v": 102.6
    },
    {
     "date": "2026-12-07",
-    "v": 152.2
+    "v": 143.7
    },
    {
     "date": "2026-12-08",
-    "v": 190.3
+    "v": 184.7
    },
    {
     "date": "2026-12-09",
-    "v": 285.4
+    "v": 266.8
    },
    {
     "date": "2026-12-10",
-    "v": 380.6
+    "v": 369.4
    },
    {
     "date": "2026-12-11",
-    "v": 1560.3
+    "v": 1559.8
    },
    {
     "date": "2026-12-12",
-    "v": 1902.8
+    "v": 2052.4
+   },
+   {
+    "date": "2026-12-13",
+    "v": 102.6
    }
   ]
  },
@@ -5398,6 +5432,10 @@ window.DASH = {
   {
    "name": "Purse & money",
    "term": "fury joshua purse + fury joshua money + fury joshua earnings"
+  },
+  {
+   "name": "Who won / result",
+   "term": ""
   },
   {
    "name": "General / names",
@@ -5751,7 +5789,7 @@ window.DASH = {
   },
   {
    "date": "2026-12-10",
-   "Fight time & how to watch": 24,
+   "Fight time & how to watch": 23,
    "Odds & betting": 1,
    "Predictions": 0,
    "Tickets & venue": 2,
@@ -5762,7 +5800,7 @@ window.DASH = {
    "Fight time & how to watch": 100,
    "Odds & betting": 5,
    "Predictions": 1,
-   "Tickets & venue": 5,
+   "Tickets & venue": 4,
    "Purse & money": 1
   },
   {
@@ -5772,12 +5810,20 @@ window.DASH = {
    "Predictions": 1,
    "Tickets & venue": 4,
    "Purse & money": 3
+  },
+  {
+   "date": "2026-12-13",
+   "Fight time & how to watch": 1,
+   "Odds & betting": 0,
+   "Predictions": 0,
+   "Tickets & venue": 0,
+   "Purse & money": 0
   }
  ],
  "top": [
   {
    "rank": 1,
-   "query": "joshua vs fury",
+   "query": "fury vs joshua",
    "value": 100,
    "group": "General / names",
    "prev_rank": 1,
@@ -5785,38 +5831,30 @@ window.DASH = {
   },
   {
    "rank": 2,
-   "query": "tyson fury",
-   "value": 92,
-   "group": "General / names",
-   "prev_rank": 2,
-   "is_new": false
-  },
-  {
-   "rank": 3,
    "query": "joshua anthony",
-   "value": 92,
+   "value": 86,
    "group": "General / names",
    "prev_rank": 3,
    "is_new": false
   },
   {
-   "rank": 4,
+   "rank": 3,
    "query": "tyson fury anthony joshua",
-   "value": 87,
+   "value": 80,
    "group": "General / names",
    "prev_rank": 4,
    "is_new": false
   },
   {
-   "rank": 5,
+   "rank": 4,
    "query": "joshua fury fight",
-   "value": 65,
+   "value": 62,
    "group": "General / names",
    "prev_rank": 5,
    "is_new": false
   },
   {
-   "rank": 6,
+   "rank": 5,
    "query": "tyson fury vs anthony joshua",
    "value": 45,
    "group": "General / names",
@@ -5824,87 +5862,79 @@ window.DASH = {
    "is_new": false
   },
   {
-   "rank": 7,
+   "rank": 6,
    "query": "fury and joshua",
-   "value": 31,
+   "value": 30,
    "group": "General / names",
    "prev_rank": 1,
    "is_new": false
   },
   {
-   "rank": 8,
+   "rank": 7,
    "query": "fury joshua fight time",
-   "value": 29,
+   "value": 28,
    "group": "Fight time & how to watch",
    "prev_rank": 8,
    "is_new": false
   },
   {
-   "rank": 9,
+   "rank": 8,
    "query": "tyson fury anthony joshua fight",
    "value": 26,
    "group": "General / names",
-   "prev_rank": 17,
+   "prev_rank": 9,
+   "is_new": false
+  },
+  {
+   "rank": 9,
+   "query": "joshua vs fury time",
+   "value": 22,
+   "group": "Fight time & how to watch",
+   "prev_rank": 10,
    "is_new": false
   },
   {
    "rank": 10,
-   "query": "joshua vs fury time",
-   "value": 23,
-   "group": "Fight time & how to watch",
-   "prev_rank": 6,
-   "is_new": false
-  },
-  {
-   "rank": 11,
    "query": "fury and joshua fight",
-   "value": 17,
+   "value": 16,
    "group": "General / names",
    "prev_rank": 5,
    "is_new": false
   },
   {
-   "rank": 12,
+   "rank": 11,
    "query": "tyson fury and anthony joshua",
-   "value": 17,
+   "value": 16,
    "group": "General / names",
    "prev_rank": 4,
    "is_new": false
   },
   {
-   "rank": 13,
+   "rank": 12,
    "query": "what time is fury joshua fight",
    "value": 13,
    "group": "Fight time & how to watch",
-   "prev_rank": 11,
+   "prev_rank": 13,
+   "is_new": false
+  },
+  {
+   "rank": 13,
+   "query": "tyson fury and anthony joshua fight",
+   "value": 11,
+   "group": "General / names",
+   "prev_rank": 9,
    "is_new": false
   },
   {
    "rank": 14,
-   "query": "tyson fury and anthony joshua fight",
-   "value": 12,
-   "group": "General / names",
-   "prev_rank": 17,
+   "query": "anthony joshua vs tyson fury time",
+   "value": 11,
+   "group": "Fight time & how to watch",
+   "prev_rank": 15,
    "is_new": false
   },
   {
    "rank": 15,
-   "query": "anthony joshua vs tyson fury time",
-   "value": 11,
-   "group": "Fight time & how to watch",
-   "prev_rank": 12,
-   "is_new": false
-  },
-  {
-   "rank": 16,
-   "query": "what time is the fury joshua fight",
-   "value": 9,
-   "group": "Fight time & how to watch",
-   "prev_rank": 11,
-   "is_new": false
-  },
-  {
-   "rank": 17,
    "query": "joshua vs fury fight time",
    "value": 9,
    "group": "Fight time & how to watch",
@@ -5912,19 +5942,35 @@ window.DASH = {
    "is_new": false
   },
   {
-   "rank": 18,
+   "rank": 16,
+   "query": "what time is the fury joshua fight",
+   "value": 9,
+   "group": "Fight time & how to watch",
+   "prev_rank": 13,
+   "is_new": false
+  },
+  {
+   "rank": 17,
    "query": "tyson fury vs anthony joshua fight",
    "value": 8,
    "group": "General / names",
-   "prev_rank": 17,
+   "prev_rank": 9,
+   "is_new": false
+  },
+  {
+   "rank": 18,
+   "query": "what time is fury vs joshua",
+   "value": 7,
+   "group": "Fight time & how to watch",
+   "prev_rank": 19,
    "is_new": false
   },
   {
    "rank": 19,
-   "query": "what time is joshua vs fury",
-   "value": 7,
-   "group": "Fight time & how to watch",
-   "prev_rank": 16,
+   "query": "who won the fury joshua fight",
+   "value": 6,
+   "group": "Who won / result",
+   "prev_rank": 21,
    "is_new": false
   },
   {
@@ -5932,46 +5978,46 @@ window.DASH = {
    "query": "fury joshua undercard",
    "value": 6,
    "group": "Fight time & how to watch",
-   "prev_rank": 24,
+   "prev_rank": 20,
    "is_new": false
   },
   {
    "rank": 21,
-   "query": "who won the fury joshua fight",
+   "query": "anthony joshua vs tyson fury fight time",
    "value": 6,
-   "group": "Predictions",
-   "prev_rank": null,
-   "is_new": true
+   "group": "Fight time & how to watch",
+   "prev_rank": 22,
+   "is_new": false
   },
   {
    "rank": 22,
-   "query": "tyson fury vs anthony joshua fight time",
-   "value": 6,
-   "group": "Fight time & how to watch",
-   "prev_rank": 18,
+   "query": "fury joshua card",
+   "value": 5,
+   "group": "General / names",
+   "prev_rank": 23,
    "is_new": false
   },
   {
    "rank": 23,
-   "query": "fury joshua card",
+   "query": "who won the anthony joshua tyson fury fight",
    "value": 5,
-   "group": "General / names",
-   "prev_rank": null,
-   "is_new": true
+   "group": "Who won / result",
+   "prev_rank": 25,
+   "is_new": false
   },
   {
    "rank": 24,
    "query": "fury vs joshua time uk",
-   "value": 5,
+   "value": 4,
    "group": "Fight time & how to watch",
-   "prev_rank": 19,
+   "prev_rank": 24,
    "is_new": false
   },
   {
    "rank": 25,
-   "query": "who won the anthony joshua tyson fury fight",
+   "query": "who won between fury and joshua",
    "value": 4,
-   "group": "Predictions",
+   "group": "Who won / result",
    "prev_rank": null,
    "is_new": true
   }
@@ -5982,13 +6028,15 @@ window.DASH = {
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
-   "2026-12-13"
+   "2026-12-13",
+   "2026-12-14"
   ],
   "rows": [
    {
     "query": "fury and joshua",
     "group": "General / names",
     "ranks": [
+     1,
      1,
      1,
      1,
@@ -6004,7 +6052,8 @@ window.DASH = {
      2,
      2,
      2,
-     2
+     2,
+     null
     ]
    },
    {
@@ -6015,7 +6064,8 @@ window.DASH = {
      3,
      3,
      3,
-     3
+     3,
+     2
     ]
    },
    {
@@ -6026,7 +6076,8 @@ window.DASH = {
      4,
      4,
      4,
-     4
+     4,
+     3
     ]
    },
    {
@@ -6037,7 +6088,8 @@ window.DASH = {
      5,
      5,
      5,
-     5
+     5,
+     4
     ]
    },
    {
@@ -6048,6 +6100,7 @@ window.DASH = {
      7,
      7,
      null,
+     null,
      null
     ]
    },
@@ -6056,6 +6109,7 @@ window.DASH = {
     "group": "General / names",
     "ranks": [
      7,
+     null,
      null,
      null,
      null,
@@ -6070,7 +6124,8 @@ window.DASH = {
      6,
      6,
      6,
-     10
+     10,
+     9
     ]
    },
    {
@@ -6081,7 +6136,8 @@ window.DASH = {
      9,
      9,
      8,
-     8
+     8,
+     7
     ]
    },
    {
@@ -6092,6 +6148,7 @@ window.DASH = {
      null,
      null,
      10,
+     null,
      null
     ]
    },
@@ -6103,7 +6160,8 @@ window.DASH = {
      13,
      25,
      17,
-     9
+     9,
+     8
     ]
    }
   ]
@@ -6119,99 +6177,99 @@ window.DASH = {
     "points": [
      {
       "h": -19,
-      "v": 660.5
+      "v": 1279.2
      },
      {
       "h": -18,
-      "v": 660.5
+      "v": 1535.0
      },
      {
       "h": -17,
-      "v": 660.5
+      "v": 1279.2
      },
      {
       "h": -16,
-      "v": 528.4
+      "v": 1023.4
      },
      {
       "h": -15,
-      "v": 528.4
+      "v": 1023.4
      },
      {
       "h": -14,
-      "v": 528.4
+      "v": 1023.4
      },
      {
       "h": -13,
-      "v": 660.5
+      "v": 1279.2
      },
      {
       "h": -12,
-      "v": 660.5
+      "v": 1279.2
      },
      {
       "h": -11,
-      "v": 660.5
+      "v": 1279.2
      },
      {
       "h": -10,
-      "v": 792.5
+      "v": 1535.0
      },
      {
       "h": -9,
-      "v": 1056.7
+      "v": 1790.9
      },
      {
       "h": -8,
-      "v": 1320.9
+      "v": 2558.4
      },
      {
       "h": -7,
-      "v": 1717.2
+      "v": 3325.9
      },
      {
       "h": -6,
-      "v": 1717.2
+      "v": 3325.9
      },
      {
       "h": -5,
-      "v": 1849.3
+      "v": 3581.8
      },
      {
       "h": -4,
-      "v": 2113.5
+      "v": 4093.4
      },
      {
       "h": -3,
-      "v": 3038.1
+      "v": 5628.5
      },
      {
       "h": -2,
-      "v": 5415.8
+      "v": 9466.1
      },
      {
       "h": -1,
-      "v": 8189.7
+      "v": 15350.4
      },
      {
       "h": 0,
-      "v": 10831.5
+      "v": 20211.4
      },
      {
       "h": 1,
-      "v": 13209.2
+      "v": 25584.0
      },
      {
       "h": 2,
-      "v": 9246.4
+      "v": 16885.4
      },
      {
       "h": 3,
-      "v": 5812.0
+      "v": 11001.1
      },
      {
       "h": 4,
-      "v": 5944.1
+      "v": 10745.3
      }
     ]
    },
@@ -7138,49 +7196,242 @@ window.DASH = {
   "peak": {
    "h": 1,
    "clock": "Sat 02:00",
-   "v": 13209.2
+   "v": 25584.0
   },
   "latest": {
    "h": 4,
    "clock": "Sat 05:00",
-   "v": 5944.1
+   "v": 10745.3
   },
   "vs_same_hours": [
    {
     "name": "Fury vs Usyk I",
-    "pct": 57
+    "pct": 107
    },
    {
     "name": "Joshua vs Dubois",
-    "pct": 159
+    "pct": 298
    },
    {
     "name": "Fury vs Usyk II",
-    "pct": 66
-   },
-   {
-    "name": "Fury vs Wilder III",
-    "pct": 48
-   },
-   {
-    "name": "Joshua vs Usyk I",
     "pct": 125
    },
    {
+    "name": "Fury vs Wilder III",
+    "pct": 90
+   },
+   {
+    "name": "Joshua vs Usyk I",
+    "pct": 235
+   },
+   {
     "name": "Benn vs Eubank Jr",
-    "pct": 129
+    "pct": 242
    },
    {
     "name": "Joshua vs Ruiz II",
-    "pct": 67
+    "pct": 126
    },
    {
     "name": "Paul vs Tyson",
-    "pct": 35
+    "pct": 66
    },
    {
     "name": "Paul vs Joshua",
-    "pct": 48
+    "pct": 91
+   }
+  ]
+ },
+ "recap": {
+  "totals": [
+   {
+    "name": "Paul vs Tyson",
+    "total": 221148,
+    "peak": 30227,
+    "peak_h": 1,
+    "current": false
+   },
+   {
+    "name": "Fury vs Wilder III",
+    "total": 161493,
+    "peak": 27306,
+    "peak_h": 0,
+    "current": false
+   },
+   {
+    "name": "Paul vs Joshua",
+    "total": 161122,
+    "peak": 20743,
+    "peak_h": -1,
+    "current": false
+   },
+   {
+    "name": "Fury vs Joshua",
+    "total": 146085,
+    "peak": 25584,
+    "peak_h": 1,
+    "current": true
+   },
+   {
+    "name": "Fury vs Usyk I",
+    "total": 136345,
+    "peak": 23760,
+    "peak_h": 1,
+    "current": false
+   },
+   {
+    "name": "Fury vs Usyk II",
+    "total": 117116,
+    "peak": 18914,
+    "peak_h": 0,
+    "current": false
+   },
+   {
+    "name": "Joshua vs Ruiz II",
+    "total": 116065,
+    "peak": 24633,
+    "peak_h": 0,
+    "current": false
+   },
+   {
+    "name": "Joshua vs Usyk I",
+    "total": 62052,
+    "peak": 11710,
+    "peak_h": 0,
+    "current": false
+   },
+   {
+    "name": "Benn vs Eubank Jr",
+    "total": 60470,
+    "peak": 11310,
+    "peak_h": 0,
+    "current": false
+   },
+   {
+    "name": "Joshua vs Dubois",
+    "total": 49011,
+    "peak": 10830,
+    "peak_h": 0,
+    "current": false
+   }
+  ],
+  "rank": 4,
+  "of": 10,
+  "peak_clock": "Sat 02:00",
+  "peak_h": 1,
+  "result_queries": [
+   {
+    "query": "klitschko on joshua beating fury",
+    "rise": 7350
+   },
+   {
+    "query": "who won the fight between anthony joshua and tyson fury",
+    "rise": 4900
+   },
+   {
+    "query": "who won between anthony joshua and tyson fury",
+    "rise": 3400
+   },
+   {
+    "query": "who won the tyson fury and anthony joshua fight",
+    "rise": 3200
+   },
+   {
+    "query": "who won between fury and joshua",
+    "rise": 2050
+   },
+   {
+    "query": "who won tyson fury or anthony joshua",
+    "rise": 1900
+   },
+   {
+    "query": "who won the anthony joshua tyson fury fight",
+    "rise": 1700
+   },
+   {
+    "query": "who won the fury joshua fight",
+    "rise": 1500
+   },
+   {
+    "query": "who won anthony joshua vs tyson fury",
+    "rise": 250
+   }
+  ],
+  "other_rising": [
+   {
+    "query": "haye on fury vs joshua",
+    "rise": 5100,
+    "group": "General / names"
+   },
+   {
+    "query": "usyk joshua tyson fury chances",
+    "rise": 4000,
+    "group": "Predictions"
+   },
+   {
+    "query": "what time is the ring walk for joshua v fury",
+    "rise": 200,
+    "group": "Fight time & how to watch"
+   },
+   {
+    "query": "what time does the fury joshua fight start",
+    "rise": 200,
+    "group": "Fight time & how to watch"
+   },
+   {
+    "query": "how much are fury and joshua getting paid",
+    "rise": 170,
+    "group": "Purse & money"
+   },
+   {
+    "query": "how much will fury and joshua get paid",
+    "rise": 160,
+    "group": "Purse & money"
+   },
+   {
+    "query": "what time is tyson fury and anthony joshua fight",
+    "rise": 150,
+    "group": "Fight time & how to watch"
+   },
+   {
+    "query": "fury vs joshua card",
+    "rise": 140,
+    "group": "General / names"
+   },
+   {
+    "query": "what time does fury v joshua start",
+    "rise": 130,
+    "group": "Fight time & how to watch"
+   },
+   {
+    "query": "undercard for fury vs joshua",
+    "rise": 130,
+    "group": "Fight time & how to watch"
+   }
+  ],
+  "new_top": [
+   "who won between fury and joshua"
+  ],
+  "intent_moves": [
+   {
+    "group": "Fight time & how to watch",
+    "pct": -64
+   },
+   {
+    "group": "Odds & betting",
+    "pct": -60
+   },
+   {
+    "group": "Predictions",
+    "pct": 0
+   },
+   {
+    "group": "Tickets & venue",
+    "pct": 0
+   },
+   {
+    "group": "Purse & money",
+    "pct": 200
    }
   ]
  }
